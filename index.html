@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crafted Fitness | Gym in Karelibaug, Vadodara</title>
+    <meta name="description"
+        content="Crafted Fitness is a modern gym in Karelibaug, Vadodara offering strength training, CrossFit, personal training and diet coaching.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">CRAFTED<span>FITNESS</span></a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#programs">Programs</a>
+                <a href="#machines">Machines</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#transform">Transform</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#trainers">Trainers</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#" id="navWhatsapp" class="btn btn-ember" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> Join Now
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="eyebrow" data-reveal>KARELIBAUG · VADODARA</p>
+            <h1 class="hero-title" data-reveal>FORGE YOUR<br><span>STRENGTH</span></h1>
+            <p class="hero-sub" id="heroTagline" data-reveal></p>
+            <div class="hero-actions" data-reveal>
+                <a id="heroWhatsapp" class="btn btn-ember-lg" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> Message Us on WhatsApp
+                </a>
+                <a href="#pricing" class="btn btn-outline-lg">View Plans</a>
+            </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span></span> SCROLL</div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" id="stats">
+        <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <!-- ============ ABOUT / FEATURES ============ -->
+    <section class="about" id="about">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">WHY TRAIN HERE</p>
+            <h2>Built Different. Built Crafted.</h2>
+        </div>
+        <div class="features-grid" id="featuresGrid"></div>
+    </section>
+
+    <div class="jagged-divider" aria-hidden="true"></div>
+
+    <!-- ============ PROGRAMS ============ -->
+    <section class="programs" id="programs">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">PROGRAMS</p>
+            <h2>Pick Your Path</h2>
+        </div>
+        <div class="programs-grid" id="programsGrid"></div>
+    </section>
+
+    <!-- ============ MACHINES ============ -->
+    <section class="machines" id="machines">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">THE FLOOR</p>
+            <h2>Equipment That Means Business</h2>
+            <p class="section-sub">A glimpse of the gear — see the full floor on <a id="machinesInstaLink" href="#"
+                    target="_blank" rel="noopener">Instagram <i class="fa-brands fa-instagram"></i></a></p>
+        </div>
+        <div class="machines-grid" id="machinesGrid"></div>
+    </section>
+
+    <div class="jagged-divider flip" aria-hidden="true"></div>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery" id="gallery">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">INSIDE</p>
+            <h2>A Look Around</h2>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ============ TRANSFORMATIONS / BEFORE-AFTER ============ -->
+    <section class="transform" id="transform">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">RESULTS</p>
+            <h2>Before The Work. After The Work.</h2>
+        </div>
+
+        <div class="transform-tabs" id="transformTabs"></div>
+
+        <div class="ba-wrap" data-reveal>
+            <div class="ba-slider" id="baSlider">
+                <img class="ba-img ba-after" id="baAfterImg" src="" alt="After transformation">
+                <div class="ba-before-wrap" id="baBeforeWrap">
+                    <img class="ba-img ba-before" id="baBeforeImg" src="" alt="Before transformation">
+                </div>
+                <div class="ba-handle" id="baHandle" tabindex="0" role="slider"
+                    aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100"
+                    aria-valuenow="50">
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                </div>
+                <span class="ba-tag ba-tag-before">BEFORE</span>
+                <span class="ba-tag ba-tag-after">AFTER</span>
+            </div>
+            <p class="transform-caption" id="transformCaption"></p>
+        </div>
+    </section>
+
+    <div class="jagged-divider" aria-hidden="true"></div>
+
+    <!-- ============ PRICING ============ -->
+    <section class="pricing" id="pricing">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">MEMBERSHIP</p>
+            <h2>Plans Built To Fit</h2>
+        </div>
+        <div class="pricing-toggle" id="pricingToggle"></div>
+        <div class="pricing-grid" id="pricingGrid"></div>
+    </section>
+
+    <!-- ============ TRAINERS ============ -->
+    <section class="trainers" id="trainers">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">THE COACHES</p>
+            <h2>Trained By People Who Train</h2>
+        </div>
+        <div class="trainers-grid" id="trainersGrid"></div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">MEMBER VOICES</p>
+            <h2>Hear It From The Floor</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info" data-reveal>
+                <p class="eyebrow">VISIT US</p>
+                <h2>Come Forge With Us</h2>
+                <ul class="contact-list" id="contactList"></ul>
+                <a id="contactWhatsapp" class="btn btn-ember-lg" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+            <div class="contact-map" data-reveal>
+                <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="Crafted Fitness location map"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo">CRAFTED<span>FITNESS</span></a>
+                <p>Strength, built on purpose — Karelibaug, Vadodara.</p>
+                <div class="footer-social">
+                    <a id="footerInsta" href="#" target="_blank" rel="noopener" aria-label="Instagram"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a id="footerWhatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                            class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#about">About</a>
+                <a href="#programs">Programs</a>
+                <a href="#machines">Machines</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="footer-hours" id="footerHours">
+                <h4>Hours</h4>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Crafted Fitness. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ FLOATING WHATSAPP ============ -->
+    <a href="#" id="whatsappFloat" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
