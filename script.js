@@ -2,17 +2,19 @@
 // CRAFTED FITNESS — Interactive Client-Side JavaScript
 // =========================================================
 
+const STORAGE_KEY = 'craftedFitnessData';
+
 // Embedded fallback data in case fetching gym-data.json fails (e.g. CORS block under file://)
 const FALLBACK_DATA = {
     "gymInfo": {
-        "name": "Crafted Fitness",
-        "shortName": "CRAFTED",
+        "name": "Crafted Fitness Hub",
+        "shortName": "CRAFTED HUB",
         "tagline": "Real iron. Real coaching. Real results — built one rep at a time in the heart of Karelibaug.",
-        "metaDescription": "Crafted Fitness is a modern gym in Karelibaug, Vadodara offering strength training, CrossFit, personal training, diet coaching and more.",
-        "address": "Crafted Fitness, Karelibaug, Vadodara, Gujarat 390018",
+        "metaDescription": "Crafted Fitness Hub is a modern gym in Karelibaug, Vadodara offering strength training, CrossFit, personal training, diet coaching and more.",
+        "address": "Crafted Fitness Hub, Karelibaug, Vadodara, Gujarat 390018",
         "phoneDisplay": "+91 90000 00000",
         "whatsappNumber": "919000000000",
-        "whatsappDefaultMessage": "Hi! I'd like to know more about membership at Crafted Fitness.",
+        "whatsappDefaultMessage": "Hi! I'd like to know more about membership at Crafted Fitness Hub.",
         "email": "hello@craftedfitness.in",
         "instagramUrl": "https://www.instagram.com/crafted_fitness_karelibaug",
         "instagramHandle": "@crafted_fitness_karelibaug",
@@ -330,15 +332,32 @@ const FALLBACK_DATA = {
 // Global state variables
 let gymData = FALLBACK_DATA;
 let activeTransformIndex = 0;
+let activePricingType = 'plans';
+let activePricingDuration = null;
 
 // =========================================================
 // DATA INITIALIZATION
 // =========================================================
 async function initializeApp() {
     try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            gymData = normalizeGymData(JSON.parse(stored));
+            console.log("App data loaded from admin browser storage.");
+            renderAllData();
+            initBaseUI();
+            initBeforeAfterSlider();
+            initScrollReveal();
+            return;
+        }
+    } catch (e) {
+        console.warn("Saved admin data could not be loaded. Falling back to gym-data.json.", e);
+    }
+
+    try {
         const response = await fetch('gym-data.json');
         if (response.ok) {
-            gymData = await response.json();
+            gymData = normalizeGymData(await response.json());
             console.log("App data fetched dynamically successfully.");
         } else {
             console.warn("Dynamic fetch failed (status: " + response.status + "). Using embedded data.");
@@ -351,6 +370,38 @@ async function initializeApp() {
     initBaseUI();
     initBeforeAfterSlider();
     initScrollReveal();
+}
+
+function normalizeGymData(rawData) {
+    const data = rawData || FALLBACK_DATA;
+
+    if (!data.gymInfo) data.gymInfo = {};
+    if (!data.gymInfo.mapEmbedQuery) {
+        data.gymInfo.mapEmbedQuery = data.gymInfo.address || FALLBACK_DATA.gymInfo.mapEmbedQuery;
+    }
+    if (!data.gymInfo.googleMapsUrl) {
+        data.gymInfo.googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.gymInfo.mapEmbedQuery)}`;
+    }
+
+    if (!data.reviews) {
+        data.reviews = {
+            googleRating: 4.8,
+            googleReviewCount: 120,
+            googleMapsUrl: data.gymInfo.googleMapsUrl
+        };
+    }
+
+    if (data.pricing && data.pricing.periods && data.pricing.plans && !data.pricing.durations) {
+        data.pricing.durations = data.pricing.periods;
+        data.pricing.gymPlans = data.pricing.plans;
+    }
+
+    if (data.pricing && data.pricing.durations && data.pricing.gymPlans) {
+        data.pricing.periods = data.pricing.durations;
+        data.pricing.plans = data.pricing.gymPlans;
+    }
+
+    return data;
 }
 
 // =========================================================
@@ -534,11 +585,46 @@ function renderAllData() {
     }
 
     // 9. Pricing Switcher
+    const pricingTypeTabs = document.getElementById('pricingTypeTabs');
+    if (pricingTypeTabs && gymData.pricing) {
+        const pricingTypes = [
+            { key: 'gymPlans', label: 'Membership' },
+            { key: 'ptPlans', label: 'Personal Training' }
+        ].filter(type => Array.isArray(gymData.pricing[type.key]) && gymData.pricing[type.key].length > 0);
+
+        if (pricingTypes.length > 1) {
+            activePricingType = pricingTypes[0].key;
+            pricingTypeTabs.hidden = false;
+            pricingTypeTabs.innerHTML = pricingTypes.map(type => `
+                <button class="pt-type-btn ${type.key === activePricingType ? 'active' : ''}" data-type="${type.key}">
+                    ${type.label}
+                </button>
+            `).join('');
+
+            pricingTypeTabs.addEventListener('click', (e) => {
+                const btn = e.target.closest('.pt-type-btn');
+                if (!btn) return;
+
+                document.querySelectorAll('.pt-type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activePricingType = btn.getAttribute('data-type');
+                renderPricingGrid(activePricingDuration);
+            });
+        } else {
+            activePricingType = pricingTypes[0] ? pricingTypes[0].key : 'plans';
+            pricingTypeTabs.hidden = true;
+            pricingTypeTabs.innerHTML = '';
+        }
+    }
+
     const pricingToggle = document.getElementById('pricingToggle');
     if (pricingToggle && gymData.pricing) {
-        pricingToggle.innerHTML = gymData.pricing.periods.map((period, idx) => `
-            <button class="p-toggle-btn ${idx === 0 ? 'active' : ''}" data-period="${period}">
-                ${period}
+        const durations = gymData.pricing.durations || gymData.pricing.periods || [];
+        activePricingDuration = durations[0];
+
+        pricingToggle.innerHTML = durations.map((duration, idx) => `
+            <button class="p-toggle-btn ${idx === 0 ? 'active' : ''}" data-period="${duration}">
+                ${duration}
             </button>
         `).join('');
 
@@ -549,12 +635,12 @@ function renderAllData() {
             document.querySelectorAll('.p-toggle-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            const period = btn.getAttribute('data-period');
-            renderPricingGrid(period);
+            activePricingDuration = btn.getAttribute('data-period');
+            renderPricingGrid(activePricingDuration);
         });
 
         // Render initially with the first period
-        renderPricingGrid(gymData.pricing.periods[0]);
+        renderPricingGrid(activePricingDuration);
     }
 
     // 10. Trainers Grid
@@ -575,6 +661,8 @@ function renderAllData() {
     }
 
     // 11. Testimonials Grid
+    renderReviewsBadge();
+
     const testimonialsGrid = document.getElementById('testimonialsGrid');
     if (testimonialsGrid) {
         testimonialsGrid.innerHTML = gymData.testimonials.map(test => {
@@ -599,18 +687,22 @@ function renderPricingGrid(period) {
     const pricingGrid = document.getElementById('pricingGrid');
     if (!pricingGrid || !gymData.pricing) return;
 
-    pricingGrid.innerHTML = gymData.pricing.plans.map(plan => {
+    const plans = gymData.pricing[activePricingType] || gymData.pricing.plans || [];
+    const planTypeLabel = activePricingType === 'ptPlans' ? 'Personal Training' : 'Membership';
+
+    pricingGrid.innerHTML = plans.map(plan => {
         const price = plan.price[period];
+        const priceDisplay = typeof price === 'number' ? price.toLocaleString('en-IN') : price;
         
         // Generate WhatsApp link specific to the clicked plan & period
-        const purchaseMsg = `Hi! I am interested in joining Crafted Fitness on the ${plan.name} plan (${period} pricing - ₹${price}). Can you please guide me on how to register?`;
+        const purchaseMsg = `Hi! I am interested in the ${plan.name} ${planTypeLabel} plan (${period} pricing - ₹${price}). Can you please guide me on how to register?`;
         const actionUrl = `https://wa.me/${gymData.gymInfo.whatsappNumber}?text=${encodeURIComponent(purchaseMsg)}`;
 
         return `
             <div class="plan-card ${plan.highlighted ? 'highlighted' : ''}" data-reveal>
                 ${plan.highlighted && plan.badge ? `<div class="plan-badge">${plan.badge}</div>` : ''}
                 <div class="plan-name">${plan.name}</div>
-                <div class="plan-price"><sup>₹</sup>${price}</div>
+                <div class="plan-price"><sup>₹</sup>${priceDisplay}</div>
                 <div class="plan-period">/ ${period.toLowerCase()}</div>
                 <ul class="plan-features">
                     ${plan.features.map(f => `<li><i class="fa-solid fa-check"></i> <span>${f}</span></li>`).join('')}
@@ -626,6 +718,28 @@ function renderPricingGrid(period) {
     if (typeof initScrollReveal === 'function') {
         initScrollReveal();
     }
+}
+
+function renderReviewsBadge() {
+    const badge = document.getElementById('googleRatingBadge');
+    if (!badge || !gymData.reviews) return;
+
+    const rating = Number(gymData.reviews.googleRating) || 0;
+    const reviewCount = Number(gymData.reviews.googleReviewCount) || 0;
+    const mapsUrl = gymData.reviews.googleMapsUrl || gymData.gymInfo.googleMapsUrl || '#';
+    const fullStars = Math.round(rating);
+    const stars = Array(5).fill('').map((_, idx) => `
+        <i class="fa-${idx < fullStars ? 'solid' : 'regular'} fa-star"></i>
+    `).join('');
+
+    badge.innerHTML = `
+        <span class="rating-stars">${stars}</span>
+        <span class="rating-score">${rating.toFixed(1)}</span>
+        <span class="rating-count">(${reviewCount}+ Google Reviews)</span>
+        <a href="${mapsUrl}" target="_blank" rel="noopener" class="rating-link">
+            View on Google <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+    `;
 }
 
 // Update Before-After Transformation Display
@@ -661,9 +775,9 @@ function updateTransformationDisplay(idx) {
 function resetSliderPosition() {
     const beforeWrap = document.getElementById('baBeforeWrap');
     const handle = document.getElementById('baHandle');
-    if (beforeWrap && handle) {
-        beforeWrap.style.width = '50%';
-        handle.style.left = '50%';
+    const slider = document.getElementById('baSlider');
+    if (beforeWrap && handle && slider) {
+        slider.style.setProperty('--ba-pos', '50%');
         handle.setAttribute('aria-valuenow', '50');
     }
 }
@@ -740,38 +854,70 @@ function initBeforeAfterSlider() {
     if (!slider || !handle || !beforeWrap) return;
 
     let isDragging = false;
+    let sliderRect = null;
+    let pendingClientX = 0;
+    let rafId = 0;
+
+    function setSliderPosition(percentage) {
+        slider.style.setProperty('--ba-pos', `${percentage}%`);
+        handle.setAttribute('aria-valuenow', Math.round(percentage));
+    }
 
     function move(clientX) {
-        const rect = slider.getBoundingClientRect();
-        let x = clientX - rect.left;
-        let percentage = (x / rect.width) * 100;
+        if (!sliderRect) sliderRect = slider.getBoundingClientRect();
+        let x = clientX - sliderRect.left;
+        let percentage = (x / sliderRect.width) * 100;
         percentage = Math.max(0, Math.min(100, percentage));
 
-        beforeWrap.style.width = `${percentage}%`;
-        handle.style.left = `${percentage}%`;
-        handle.setAttribute('aria-valuenow', Math.round(percentage));
+        setSliderPosition(percentage);
+    }
+
+    function scheduleMove(clientX) {
+        pendingClientX = clientX;
+        if (rafId) return;
+
+        rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            move(pendingClientX);
+        });
     }
 
     // Pointer events (unifies touch and mouse, supports setPointerCapture)
     slider.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         isDragging = true;
+        sliderRect = slider.getBoundingClientRect();
         slider.setPointerCapture(e.pointerId);
-        move(e.clientX);
+        scheduleMove(e.clientX);
     });
 
     slider.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
-        move(e.clientX);
+        e.preventDefault();
+        scheduleMove(e.clientX);
     });
 
     slider.addEventListener('pointerup', (e) => {
         isDragging = false;
+        sliderRect = null;
         slider.releasePointerCapture(e.pointerId);
     });
 
     slider.addEventListener('pointercancel', (e) => {
         isDragging = false;
+        sliderRect = null;
         slider.releasePointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('keydown', (e) => {
+        const current = parseFloat(handle.getAttribute('aria-valuenow')) || 50;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+        e.preventDefault();
+        const next = e.key === 'ArrowLeft'
+            ? Math.max(0, current - 5)
+            : Math.min(100, current + 5);
+        setSliderPosition(next);
     });
 }
 

@@ -1,323 +1,303 @@
 {
-    "gymInfo": {
-        "name": "Crafted Fitness",
-        "shortName": "CRAFTED",
-        "tagline": "Real iron. Real coaching. Real results — built one rep at a time in the heart of Karelibaug.",
-        "metaDescription": "Crafted Fitness is a modern gym in Karelibaug, Vadodara offering strength training, CrossFit, personal training, diet coaching and more.",
-        "address": "Crafted Fitness, Karelibaug, Vadodara, Gujarat 390018",
-        "phoneDisplay": "+91 90000 00000",
-        "whatsappNumber": "919000000000",
-        "whatsappDefaultMessage": "Hi! I'd like to know more about membership at Crafted Fitness.",
-        "email": "hello@craftedfitness.in",
-        "instagramUrl": "https://www.instagram.com/crafted_fitness_karelibaug",
-        "instagramHandle": "@crafted_fitness_karelibaug",
-        "mapEmbedQuery": "Karelibaug, Vadodara, Gujarat",
-        "hours": [
-            {
-                "days": "Monday – Saturday",
-                "time": "6:00 AM – 10:00 PM"
-            },
-            {
-                "days": "Sunday",
-                "time": "7:00 AM – 1:00 PM"
-            }
-        ]
-    },
-    "tickerItems": [
-        "FREE WEIGHTS",
-        "CROSSFIT",
-        "PERSONAL TRAINING",
-        "CARDIO ZONE",
-        "GROUP CLASSES",
-        "DIET COACHING",
-        "STEAM & SAUNA",
-        "STRENGTH FLOOR"
-    ],
-    "stats": [
-        {
-            "value": 500,
-            "suffix": "+",
-            "label": "Active Members"
-        },
-        {
-            "value": 15,
-            "suffix": "+",
-            "label": "Machines On The Floor"
-        },
-        {
-            "value": 8,
-            "suffix": "+",
-            "label": "Certified Trainers"
-        },
-        {
-            "value": 5,
-            "suffix": "+",
-            "label": "Years Forging Strength"
-        }
-    ],
-    "features": [
-        {
-            "icon": "fa-user-graduate",
-            "title": "Certified Trainers",
-            "description": "Every coach on our floor is certified and hands-on, not just watching the clock."
-        },
-        {
-            "icon": "fa-dumbbell",
-            "title": "Modern Equipment",
-            "description": "Fresh machines and a full free-weight section, maintained and upgraded regularly."
-        },
-        {
-            "icon": "fa-people-group",
-            "title": "Group Classes",
-            "description": "CrossFit, Zumba and HIIT sessions that make training feel like less of a chore."
-        },
-        {
-            "icon": "fa-bowl-food",
-            "title": "Diet Coaching",
-            "description": "Personalised nutrition plans that actually match your goals and your lifestyle."
-        },
-        {
-            "icon": "fa-spa",
-            "title": "Steam & Recovery",
-            "description": "Steam, sauna and stretch zones so recovery is part of the plan, not an afterthought."
-        },
-        {
-            "icon": "fa-clock",
-            "title": "Flexible Hours",
-            "description": "Early mornings, late nights — the floor is open when your schedule actually allows it."
-        }
-    ],
-    "programs": [
-        {
-            "icon": "fa-dumbbell",
-            "title": "Strength Training",
-            "description": "Progressive overload programming for raw, measurable strength gains."
-        },
-        {
-            "icon": "fa-bolt",
-            "title": "CrossFit & Functional",
-            "description": "High-intensity functional circuits that build real-world conditioning."
-        },
-        {
-            "icon": "fa-music",
-            "title": "Zumba & Dance Fitness",
-            "description": "High-energy dance sessions that burn calories without feeling like cardio."
-        },
-        {
-            "icon": "fa-person-praying",
-            "title": "Yoga & Flexibility",
-            "description": "Mobility and breath work to keep the body balanced and injury-free."
-        },
-        {
-            "icon": "fa-user",
-            "title": "1-on-1 Personal Training",
-            "description": "Dedicated coaching built entirely around your goals and your pace."
-        },
-        {
-            "icon": "fa-chart-line",
-            "title": "Transformation Program",
-            "description": "A structured training plus diet track for serious fat-loss or recomposition goals."
-        }
-    ],
-    "machines": [
-        {
-            "name": "Smith Machine",
-            "category": "Strength",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Smith+Machine&font=oswald"
-        },
-        {
-            "name": "Leg Press Machine",
-            "category": "Lower Body",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Leg+Press&font=oswald"
-        },
-        {
-            "name": "Lat Pulldown Station",
-            "category": "Back",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Lat+Pulldown&font=oswald"
-        },
-        {
-            "name": "Cable Crossover",
-            "category": "Chest & Arms",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Cable+Crossover&font=oswald"
-        },
-        {
-            "name": "Treadmill",
-            "category": "Cardio",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Treadmill&font=oswald"
-        },
-        {
-            "name": "Rowing Machine",
-            "category": "Cardio",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Rowing+Machine&font=oswald"
-        },
-        {
-            "name": "Chest Press Machine",
-            "category": "Chest",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Chest+Press&font=oswald"
-        },
-        {
-            "name": "Free Weight Rack",
-            "category": "Strength",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Free+Weights&font=oswald"
-        },
-        {
-            "name": "Squat Rack",
-            "category": "Strength",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Squat+Rack&font=oswald"
-        },
-        {
-            "name": "Stationary Bike",
-            "category": "Cardio",
-            "image": "https://placehold.co/500x400/1f1d19/e8814a?text=Stationary+Bike&font=oswald"
-        }
-    ],
-    "gallery": [
-        {
-            "caption": "Main Training Floor",
-            "image": "https://placehold.co/600x450/171613/edE8de?text=Main+Floor&font=oswald"
-        },
-        {
-            "caption": "Cardio Zone",
-            "image": "https://placehold.co/600x450/171613/edE8de?text=Cardio+Zone&font=oswald"
-        },
-        {
-            "caption": "Free Weights Area",
-            "image": "https://placehold.co/600x450/171613/edE8de?text=Free+Weights+Area&font=oswald"
-        },
-        {
-            "caption": "Group Class Studio",
-            "image": "https://placehold.co/600x450/171613/edE8de?text=Class+Studio&font=oswald"
-        },
-        {
-            "caption": "Locker Room",
-            "image": "https://placehold.co/600x450/171613/edE8de?text=Locker+Room&font=oswald"
-        },
-        {
-            "caption": "Reception & Lounge",
-            "image": "https://placehold.co/600x450/171613/edE8de?text=Reception&font=oswald"
-        }
-    ],
-    "transformations": [
-        {
-            "name": "Jay D.",
-            "duration": "12 Weeks",
-            "result": "Down 8kg, visibly leaner through structured strength + diet coaching.",
-            "beforeImage": "https://placehold.co/600x800/2a2724/8a8f94?text=BEFORE&font=oswald",
-            "afterImage": "https://placehold.co/600x800/1f1d19/e8814a?text=AFTER&font=oswald"
-        },
-        {
-            "name": "Priya M.",
-            "duration": "6 Months",
-            "result": "Lost 12kg and built consistent strength habits that stuck.",
-            "beforeImage": "https://placehold.co/600x800/2a2724/8a8f94?text=BEFORE&font=oswald",
-            "afterImage": "https://placehold.co/600x800/1f1d19/e8814a?text=AFTER&font=oswald"
-        },
-        {
-            "name": "Aman V.",
-            "duration": "1 Year",
-            "result": "Went from beginner to leading our own CrossFit floor sessions.",
-            "beforeImage": "https://placehold.co/600x800/2a2724/8a8f94?text=BEFORE&font=oswald",
-            "afterImage": "https://placehold.co/600x800/1f1d19/e8814a?text=AFTER&font=oswald"
-        }
-    ],
-    "pricing": {
-        "periods": [
-            "Monthly",
-            "Quarterly",
-            "Annual"
-        ],
-        "plans": [
-            {
-                "id": "raw",
-                "name": "RAW",
-                "highlighted": false,
-                "price": {
-                    "Monthly": 999,
-                    "Quarterly": 2699,
-                    "Annual": 8999
-                },
-                "features": [
-                    "Full gym floor access",
-                    "Locker facility",
-                    "Free fitness assessment",
-                    "Standard hours access"
-                ]
-            },
-            {
-                "id": "forged",
-                "name": "FORGED",
-                "highlighted": true,
-                "badge": "MOST POPULAR",
-                "price": {
-                    "Monthly": 1799,
-                    "Quarterly": 4899,
-                    "Annual": 16499
-                },
-                "features": [
-                    "Everything in RAW",
-                    "Unlimited group classes",
-                    "Personalised diet plan",
-                    "Steam & sauna access",
-                    "1 guest pass / month"
-                ]
-            },
-            {
-                "id": "tempered",
-                "name": "TEMPERED",
-                "highlighted": false,
-                "price": {
-                    "Monthly": 2999,
-                    "Quarterly": 8199,
-                    "Annual": 27999
-                },
-                "features": [
-                    "Everything in FORGED",
-                    "2 personal training sessions / week",
-                    "Monthly progress tracking",
-                    "Priority class booking",
-                    "Free gym merchandise kit"
-                ]
-            }
-        ]
-    },
-    "trainers": [
-        {
-            "name": "Kavin Patel",
-            "role": "Head Strength Coach",
-            "image": "https://placehold.co/400x400/1f1d19/e8814a?text=Kavin+P.&font=oswald",
-            "instagram": "https://www.instagram.com/crafted_fitness_karelibaug"
-        },
-        {
-            "name": "Riddhi Shah",
-            "role": "Yoga & Flexibility Coach",
-            "image": "https://placehold.co/400x400/1f1d19/e8814a?text=Riddhi+S.&font=oswald",
-            "instagram": "https://www.instagram.com/crafted_fitness_karelibaug"
-        },
-        {
-            "name": "Aman Verma",
-            "role": "CrossFit & Conditioning Coach",
-            "image": "https://placehold.co/400x400/1f1d19/e8814a?text=Aman+V.&font=oswald",
-            "instagram": "https://www.instagram.com/crafted_fitness_karelibaug"
-        }
-    ],
-    "testimonials": [
-        {
-            "name": "Priya M.",
-            "rating": 5,
-            "text": "Lost 12kg in six months. The diet plan actually fit my routine and the trainers kept me honest.",
-            "image": "https://placehold.co/100x100/1f1d19/e8814a?text=PM&font=oswald"
-        },
-        {
-            "name": "Jay D.",
-            "rating": 5,
-            "text": "Best floor in Karelibaug. Machines are always in good shape and the coaches actually correct your form.",
-            "image": "https://placehold.co/100x100/1f1d19/e8814a?text=JD&font=oswald"
-        },
-        {
-            "name": "Neha K.",
-            "rating": 4,
-            "text": "Timings work perfectly around my job. Group classes are the highlight of my week now.",
-            "image": "https://placehold.co/100x100/1f1d19/e8814a?text=NK&font=oswald"
-        }
+  "gymInfo": {
+    "name": "Crafted Fitness Hub",
+    "shortName": "CRAFTED HUB",
+    "tagline": "Real iron. Real coaching. Real results — built one rep at a time in the heart of Karelibaug.",
+    "metaDescription": "Crafted Fitness Hub is a modern gym in Karelibaug, Vadodara offering strength training, CrossFit, personal training, diet coaching and more.",
+    "address": "Crafted Fitness Hub, Karelibaug, Vadodara, Gujarat 390018",
+    "phoneDisplay": "+91 90000 00000",
+    "whatsappNumber": "919000000000",
+    "whatsappDefaultMessage": "Hi! I'd like to know more about membership at Crafted Fitness Hub.",
+    "email": "hello@craftedfitness.in",
+    "instagramUrl": "https://www.instagram.com/crafted_fitness_karelibaug",
+    "instagramHandle": "@crafted_fitness_karelibaug",
+    "mapEmbedQuery": "Karelibaug, Vadodara, Gujarat",
+    "hours": [
+      {
+        "days": "Monday – Saturday",
+        "time": "6:00 AM – 10:00 PM"
+      },
+      {
+        "days": "Sunday",
+        "time": "7:00 AM – 1:00 PM"
+      }
     ]
+  },
+  "tickerItems": [
+    "FREE WEIGHTS",
+    "CROSSFIT",
+    "PERSONAL TRAINING",
+    "CARDIO ZONE",
+    "GROUP CLASSES",
+    "DIET COACHING",
+    "STEAM & SAUNA",
+    "STRENGTH FLOOR"
+  ],
+  "stats": [
+    {
+      "value": 500,
+      "suffix": "+",
+      "label": "Active Members"
+    },
+    {
+      "value": 15,
+      "suffix": "+",
+      "label": "Machines On The Floor"
+    },
+    {
+      "value": 8,
+      "suffix": "+",
+      "label": "Certified Trainers"
+    },
+    {
+      "value": 5,
+      "suffix": "+",
+      "label": "Years Forging Strength"
+    }
+  ],
+  "features": [
+    {
+      "icon": "fa-user-graduate",
+      "title": "Certified Trainers",
+      "description": "Every coach on our floor is certified and hands-on, not just watching the clock."
+    },
+    {
+      "icon": "fa-dumbbell",
+      "title": "Modern Equipment",
+      "description": "Fresh machines and a full free-weight section, maintained and upgraded regularly."
+    },
+    {
+      "icon": "fa-people-group",
+      "title": "Group Classes",
+      "description": "CrossFit, Zumba and HIIT sessions that make training feel like less of a chore."
+    },
+    {
+      "icon": "fa-bowl-food",
+      "title": "Diet Coaching",
+      "description": "Personalised nutrition plans that actually match your goals and your lifestyle."
+    },
+    {
+      "icon": "fa-spa",
+      "title": "Steam & Recovery",
+      "description": "Steam, sauna and stretch zones so recovery is part of the plan, not an afterthought."
+    },
+    {
+      "icon": "fa-clock",
+      "title": "Flexible Hours",
+      "description": "Early mornings, late nights — the floor is open when your schedule actually allows it."
+    }
+  ],
+  "programs": [
+    {
+      "icon": "fa-dumbbell",
+      "title": "Strength Training",
+      "description": "Progressive overload programming for raw, measurable strength gains."
+    },
+    {
+      "icon": "fa-bolt",
+      "title": "CrossFit & Functional",
+      "description": "High-intensity functional circuits that build real-world conditioning."
+    },
+    {
+      "icon": "fa-music",
+      "title": "Zumba & Dance Fitness",
+      "description": "High-energy dance sessions that burn calories without feeling like cardio."
+    },
+    {
+      "icon": "fa-person-praying",
+      "title": "Yoga & Flexibility",
+      "description": "Mobility and breath work to keep the body balanced and injury-free."
+    },
+    {
+      "icon": "fa-user",
+      "title": "1-on-1 Personal Training",
+      "description": "Dedicated coaching built entirely around your goals and your pace."
+    },
+    {
+      "icon": "fa-chart-line",
+      "title": "Transformation Program",
+      "description": "A structured training plus diet track for serious fat-loss or recomposition goals."
+    }
+  ],
+  "machines": [
+    {
+      "name": "Smith Machine",
+      "category": "Strength",
+      "image": "https://energiefitness.in/cdn/shop/files/J-020.png?v=1704353061"
+    },
+    {
+      "name": "Leg Press Machine",
+      "category": "Lower Body",
+      "image": "https://intowellness.in/wp-content/uploads/2024/10/TF_1024D_-_Leg_Press-1.jpg"
+    },
+    {
+      "name": "Lat Pulldown Station",
+      "category": "Back",
+      "image": "https://intowellness.in/wp-content/uploads/2024/10/PF_1004_-_Lat_Pulldown_-_Seated_Row.jpg"
+    },
+    {
+      "name": "Cable Crossover",
+      "category": "Chest & Arms",
+      "image": "https://intowellness.in/wp-content/uploads/2024/10/FM_1008_-_Cable_Crossover-2.jpg"
+    },
+    {
+      "name": "Treadmill",
+      "category": "Cardio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6GR2DzYGP8FGKbH39QqqIMIn8x-tGv6KkiLb3TwfcIA&s=10"
+    },
+    {
+      "name": "Chest Press Machine",
+      "category": "Chest",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_fcUd-fAkqdnyxqryzvOpJN5wr1jqah4R_j8UF-Yt0BTVEdJg6u52Qr0S&s=10"
+    }
+  ],
+  "gallery": [
+    {
+      "caption": "Main Training Floor",
+      "image": "https://placehold.co/600x450/171613/edE8de?text=Main+Floor&font=oswald"
+    },
+    {
+      "caption": "Cardio Zone",
+      "image": "https://placehold.co/600x450/171613/edE8de?text=Cardio+Zone&font=oswald"
+    },
+    {
+      "caption": "Free Weights Area",
+      "image": "https://placehold.co/600x450/171613/edE8de?text=Free+Weights+Area&font=oswald"
+    },
+    {
+      "caption": "Group Class Studio",
+      "image": "https://placehold.co/600x450/171613/edE8de?text=Class+Studio&font=oswald"
+    },
+    {
+      "caption": "Locker Room",
+      "image": "https://placehold.co/600x450/171613/edE8de?text=Locker+Room&font=oswald"
+    },
+    {
+      "caption": "Reception & Lounge",
+      "image": "https://placehold.co/600x450/171613/edE8de?text=Reception&font=oswald"
+    }
+  ],
+  "transformations": [
+    {
+      "name": "Jay D.",
+      "duration": "12 Weeks",
+      "result": "Down 8kg, visibly leaner through structured strength + diet coaching.",
+      "beforeImage": "https://placehold.co/600x800/2a2724/8a8f94?text=BEFORE&font=oswald",
+      "afterImage": "https://placehold.co/600x800/1f1d19/e8814a?text=AFTER&font=oswald"
+    },
+    {
+      "name": "Priya M.",
+      "duration": "6 Months",
+      "result": "Lost 12kg and built consistent strength habits that stuck.",
+      "beforeImage": "https://placehold.co/600x800/2a2724/8a8f94?text=BEFORE&font=oswald",
+      "afterImage": "https://placehold.co/600x800/1f1d19/e8814a?text=AFTER&font=oswald"
+    },
+    {
+      "name": "Aman V.",
+      "duration": "1 Year",
+      "result": "Went from beginner to leading our own CrossFit floor sessions.",
+      "beforeImage": "https://placehold.co/600x800/2a2724/8a8f94?text=BEFORE&font=oswald",
+      "afterImage": "https://placehold.co/600x800/1f1d19/e8814a?text=AFTER&font=oswald"
+    }
+  ],
+  "pricing": {
+    "periods": [
+      "Monthly",
+      "Quarterly",
+      "Annual"
+    ],
+    "plans": [
+      {
+        "id": "raw",
+        "name": "RAW",
+        "highlighted": false,
+        "price": {
+          "Monthly": 999,
+          "Quarterly": 2699,
+          "Annual": 8999
+        },
+        "features": [
+          "Full gym floor access",
+          "Locker facility",
+          "Free fitness assessment",
+          "Standard hours access"
+        ]
+      },
+      {
+        "id": "forged",
+        "name": "FORGED",
+        "highlighted": true,
+        "badge": "MOST POPULAR",
+        "price": {
+          "Monthly": 1799,
+          "Quarterly": 4899,
+          "Annual": 16499
+        },
+        "features": [
+          "Everything in RAW",
+          "Unlimited group classes",
+          "Personalised diet plan",
+          "Steam & sauna access",
+          "1 guest pass / month"
+        ]
+      },
+      {
+        "id": "tempered",
+        "name": "TEMPERED",
+        "highlighted": false,
+        "price": {
+          "Monthly": 2999,
+          "Quarterly": 8199,
+          "Annual": 27999
+        },
+        "features": [
+          "Everything in FORGED",
+          "2 personal training sessions / week",
+          "Monthly progress tracking",
+          "Priority class booking",
+          "Free gym merchandise kit"
+        ]
+      }
+    ]
+  },
+  "trainers": [
+    {
+      "name": "Kavin Patel",
+      "role": "Head Strength Coach",
+      "image": "https://placehold.co/400x400/1f1d19/e8814a?text=Kavin+P.&font=oswald",
+      "instagram": "https://www.instagram.com/crafted_fitness_karelibaug"
+    },
+    {
+      "name": "Riddhi Shah",
+      "role": "Yoga & Flexibility Coach",
+      "image": "https://placehold.co/400x400/1f1d19/e8814a?text=Riddhi+S.&font=oswald",
+      "instagram": "https://www.instagram.com/crafted_fitness_karelibaug"
+    },
+    {
+      "name": "Aman Verma",
+      "role": "CrossFit & Conditioning Coach",
+      "image": "https://placehold.co/400x400/1f1d19/e8814a?text=Aman+V.&font=oswald",
+      "instagram": "https://www.instagram.com/crafted_fitness_karelibaug"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Priya M.",
+      "rating": 5,
+      "text": "Lost 12kg in six months. The diet plan actually fit my routine and the trainers kept me honest.",
+      "image": "https://placehold.co/100x100/1f1d19/e8814a?text=PM&font=oswald"
+    },
+    {
+      "name": "Jay D.",
+      "rating": 5,
+      "text": "Best floor in Karelibaug. Machines are always in good shape and the coaches actually correct your form.",
+      "image": "https://placehold.co/100x100/1f1d19/e8814a?text=JD&font=oswald"
+    },
+    {
+      "name": "Neha K.",
+      "rating": 4,
+      "text": "Timings work perfectly around my job. Group classes are the highlight of my week now.",
+      "image": "https://placehold.co/100x100/1f1d19/e8814a?text=NK&font=oswald"
+    }
+  ]
 }

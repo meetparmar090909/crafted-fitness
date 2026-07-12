@@ -669,11 +669,15 @@ h4 {
 
 .ba-slider {
     position: relative;
+    --ba-pos: 50%;
     width: 100%;
     aspect-ratio: 3/4;
     border-radius: var(--radius);
     overflow: hidden;
     user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    contain: layout paint;
     border: 2px solid var(--panel-3);
     box-shadow: 0 0 0 6px var(--panel), 0 20px 50px rgba(0, 0, 0, .5);
 }
@@ -689,8 +693,10 @@ h4 {
 .ba-before-wrap {
     position: absolute;
     inset: 0;
-    width: 50%;
+    width: 100%;
     overflow: hidden;
+    clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
+    will-change: clip-path;
 }
 
 .ba-before-wrap .ba-img {
@@ -702,13 +708,14 @@ h4 {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 50%;
+    left: var(--ba-pos);
     width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: ew-resize;
     transform: translateX(-50%);
+    will-change: left;
 }
 
 .ba-handle::before {
@@ -772,6 +779,35 @@ h4 {
 /* =========================================================
    PRICING
    ========================================================= */
+.pricing-type-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.pt-type-btn {
+    font-family: var(--font-mono);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 26px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--steel-light);
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background .25s, color .25s, border-color .25s;
+}
+
+.pt-type-btn.active {
+    background: var(--bone);
+    color: var(--void);
+    border-color: var(--bone);
+}
+
 .pricing-toggle {
     display: flex;
     justify-content: center;
@@ -965,6 +1001,36 @@ h4 {
 /* =========================================================
    TESTIMONIALS
    ========================================================= */
+.google-rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: .85rem;
+}
+
+.google-rating-badge .rating-stars {
+    color: var(--ember-bright);
+    letter-spacing: 2px;
+}
+
+.google-rating-badge .rating-score {
+    color: var(--bone);
+    font-weight: 700;
+}
+
+.google-rating-badge .rating-count {
+    color: var(--steel);
+}
+
+.google-rating-badge .rating-link {
+    color: var(--ember-bright);
+    border-bottom: 1px solid var(--ember-bright);
+    margin-left: 4px;
+}
+
 .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
